@@ -1,0 +1,37 @@
+{
+  "name": "discord-clone",
+  "version": "1.0.0",
+  "description": "Discord-like real-time communication platform",
+  "scripts": {
+    "test": "npm run test:user && npm run test:chat && npm run test:realtime",
+    "test:user": "cd services/user-service && npm test",
+    "test:chat": "cd services/chat-service && npm test",
+    "test:realtime": "cd services/realtime-service && npm test",
+    "test:coverage": "npm run test:user -- --coverage && npm run test:chat -- --coverage",
+    "install:all": "npm run install:user && npm run install:chat && npm run install:realtime && npm run install:media && npm run install:gateway && npm run install:client",
+    "install:user": "cd services/user-service && npm install",
+    "install:chat": "cd services/chat-service && npm install",
+    "install:realtime": "cd services/realtime-service && npm install",
+    "install:media": "cd services/media-service && npm install",
+    "install:gateway": "cd services/gateway && npm install",
+    "install:client": "cd client && npm install",
+    "dev": "docker-compose up -d && npm run dev:services",
+    "dev:services": "concurrently \"npm run dev:user\" \"npm run dev:chat\" \"npm run dev:realtime\" \"npm run dev:gateway\" \"npm run dev:client\"",
+    "dev:user": "cd services/user-service && npm run dev",
+    "dev:chat": "cd services/chat-service && npm run dev",
+    "dev:realtime": "cd services/realtime-service && npm run dev",
+    "dev:media": "cd services/media-service && npm run dev",
+    "dev:gateway": "cd services/gateway && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build": "npm run build:user && npm run build:chat && npm run build:realtime && npm run build:media && npm run build:gateway && npm run build:client",
+    "build:user": "cd services/user-service && npm run build",
+    "build:chat": "cd services/chat-service && npm run build",
+    "build:realtime": "cd services/realtime-service && npm run build",
+    "build:media": "cd services/media-service && npm run build",
+    "build:gateway": "cd services/gateway && npm run build",
+    "build:client": "cd client && npm run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
